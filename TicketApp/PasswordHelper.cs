@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace TicketApp
 {
-	internal class PasswordHelper
+	public class PasswordHelper
 	{
 		public static string GetSalt(int size = 32)
 		{
