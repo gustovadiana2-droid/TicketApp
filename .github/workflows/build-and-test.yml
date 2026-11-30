@@ -1,3 +1,4 @@
+
 name: TicketApp Build and Tests
 
 on:
@@ -14,11 +15,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup NuGet
+        uses: NuGet/setup-nuget@v2
+
+      - name: Restore NuGet packages
+        run: nuget restore TicketApp.sln
+
       - name: Setup MSBuild
         uses: microsoft/setup-msbuild@v2
 
       - name: Build application
-        run: msbuild TicketApp.sln /restore /p:Configuration=Release
+        run: msbuild TicketApp.sln /p:Configuration=Release
 
       - name: Run tests
         run: dotnet test TicketApp.Tests/TicketApp.Tests.csproj --configuration Release
